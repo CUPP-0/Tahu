@@ -1,13 +1,12 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 type Category = { id: number; name: string };
 
 export function ReportForm({ type }: { type: "lost" | "found" }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [categories, setCategories] = useState<Category[]>([]);
   const [categoryId, setCategoryId] = useState("");
   const [title, setTitle] = useState("");
