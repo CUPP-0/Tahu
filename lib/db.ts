@@ -1,5 +1,5 @@
 import mysql, { type Pool } from "mysql2/promise";
-declare global { // eslint-disable-next-line no-var
+declare global {
   var mysqlPool: Pool | undefined;
 }
 function createPool(): Pool {
