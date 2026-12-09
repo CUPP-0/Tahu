@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
   const admin = await getCurrentUser();
   if (!admin || admin.role !== "admin") return NextResponse.json({ message: "Forbidden." }, { status: 403 });
   const body = await request.json() as { claim_id?: number };
-  if (!Number.isInteger(body.claim_id)) return NextResponse.json({ message: "ID klaim tidak valid." }, { status: 400 });
+  if (typeof body.claim_id !== "number" || !Number.isInteger(body.claim_id)) return NextResponse.json({ message: "ID klaim tidak valid." }, { status: 400 });
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
   const hash = createHash("sha256").update(code).digest("hex");
   try {
