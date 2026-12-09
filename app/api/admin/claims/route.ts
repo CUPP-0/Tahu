@@ -14,7 +14,7 @@ export async function PATCH(request:NextRequest) {
  const admin=await getCurrentUser();
  if(!admin||admin.role!=="admin") return NextResponse.json({message:"Forbidden."},{status:403});
  const body=await request.json() as {claim_id?:number;action?:string;note?:string};
- if(!Number.isInteger(body.claim_id)||!["approve","reject"].includes(body.action??"")) return NextResponse.json({message:"Aksi klaim tidak valid."},{status:400});
+ if(typeof body.claim_id!=="number"||!Number.isInteger(body.claim_id)||!["approve","reject"].includes(body.action??"")) return NextResponse.json({message:"Aksi klaim tidak valid."},{status:400});
  const connection=await db.getConnection();
  try {
   await connection.beginTransaction();
