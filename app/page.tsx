@@ -150,7 +150,7 @@ export default function HomePage() {
 
           <div className="relative z-10 mx-auto grid w-full max-w-[1400px] flex-1 items-stretch gap-10 px-6 md:grid-cols-2 md:px-10">
             <div className="flex flex-col justify-center">
-              <p className="text-[11px] font-black uppercase tracking-[0.25em] text-slate-700">Let's find your lost items</p>
+              <p className="text-[11px] font-black uppercase tracking-[0.25em] text-slate-700">Let&apos;s find your lost items</p>
               <h1 className="mt-4 text-[3.5rem] font-black uppercase leading-[0.95] tracking-wide text-slate-900 md:text-[5.5rem]">
                 A new<br />
                 <span className="relative inline-block">
