@@ -16,7 +16,10 @@ const schema = z.object({
   location_label: z.string().trim().min(3).max(180),
   occurred_at: z.string().datetime(),
   secret_details: z.string().trim().min(3).max(2000),
-  image_url: z.string().url().max(500).optional().nullable(),
+  image_url: z.union([
+    z.string().url().max(500),
+    z.string().regex(/^\/uploads\/reports\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(?:jpg|png|webp)$/i),
+  ]).optional().nullable(),
 });
 
 export async function GET(request: NextRequest) {
@@ -61,7 +64,7 @@ export async function POST(request: NextRequest) {
     const [insert] = await connection.execute(
       `INSERT INTO reports
        (user_id, category_id, type, title, description, brand, color, location_label, occurred_at, secret_details, status)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published')`,
       [user.id, data.category_id, data.type, data.title, data.description, data.brand ?? null, data.color ?? null, data.location_label, new Date(data.occurred_at), data.secret_details],
     );
     const reportId = Number((insert as { insertId: number }).insertId);
@@ -89,7 +92,7 @@ export async function POST(request: NextRequest) {
       }
     }
     await connection.commit();
-    return NextResponse.json({ message: "Laporan berhasil dikirim dan menunggu moderasi admin.", report_id: reportId, status: "pending" }, { status: 201 });
+    return NextResponse.json({ message: "Laporan berhasil dikirim dan langsung ditampilkan.", report_id: reportId, status: "published" }, { status: 201 });
   } catch (error) {
     await connection.rollback();
     console.error("Create report error:", error);

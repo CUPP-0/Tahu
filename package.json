@@ -10,6 +10,7 @@
     "create-admin": "node --env-file=.env.local scripts/create-admin.mjs"
   },
   "dependencies": {
+    "lucide-react": "^1.89.0",
     "mysql2": "^3.14.1",
     "next": "^15.3.0",
     "react": "^19.0.0",

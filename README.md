@@ -33,7 +33,7 @@ Script meminta nama, email, dan password minimal 12 karakter dari terminal serta
 - Register, login, logout, pemeriksaan sesi dan dashboard terproteksi.
 - Session acak disimpan sebagai hash di MySQL dan dikirim sebagai cookie HttpOnly.
 - Laporan barang hilang/ditemukan dengan upload JPG/PNG/WebP maksimal 5 MB.
-- Moderasi laporan oleh admin sebelum tampil di publik.
+- Laporan langsung tampil di publik setelah dikirim.
 - Smart Matching berdasarkan kategori, warna, lokasi, waktu, merek, dan kemiripan kata deskripsi.
 - SecureClaim: jawaban kepemilikan bersifat privat, klaim menunggu keputusan admin, bukan first-come-first-served.
 - Kode enam digit untuk konfirmasi serah terima; hash kode disimpan di database.
@@ -41,13 +41,12 @@ Script meminta nama, email, dan password minimal 12 karakter dari terminal serta
 
 ## Alur penggunaan
 1. Pengguna mendaftar dan login.
-2. Pengguna membuat laporan hilang atau ditemukan. Laporan berstatus pending.
-3. Admin meninjau detail laporan dan menerbitkan/menolak.
-4. Sistem menghitung kandidat match saat laporan baru dibuat terhadap laporan published yang berlawanan jenis.
-5. Pemilik mengajukan klaim pada laporan temuan dengan menjawab detail kepemilikan.
-6. Admin memeriksa jawaban klaim terhadap detail rahasia penemu. Jika sesuai, admin menyetujui klaim.
-7. Admin membuat kode serah terima dan membagikannya langsung kepada pihak terkait.
-8. Pemilik yang login memasukkan kode pada halaman Riwayat untuk mengonfirmasi. Kode diverifikasi dan status laporan menjadi resolved.
+2. Pengguna membuat laporan hilang atau ditemukan. Laporan langsung berstatus published.
+3. Sistem menghitung kandidat match saat laporan baru dibuat terhadap laporan published yang berlawanan jenis.
+4. Pemilik mengajukan klaim pada laporan temuan dengan menjawab detail kepemilikan.
+5. Admin memeriksa jawaban klaim terhadap detail rahasia penemu. Jika sesuai, admin menyetujui klaim.
+6. Admin membuat kode serah terima dan membagikannya langsung kepada pihak terkait.
+7. Pemilik yang login memasukkan kode pada halaman Riwayat untuk mengonfirmasi. Kode diverifikasi dan status laporan menjadi resolved.
 
 ## Keamanan & deployment
 - Jangan menampilkan `secret_details` melalui API publik.

@@ -90,7 +90,7 @@ export function ReportForm({ type }: { type: "lost" | "found" }) {
         <span className="mt-2 block text-xs font-normal text-ink/45">Jangan masukkan data sensitif seperti PIN, password, atau nomor identitas lengkap.</span>
       </label>
       {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-      <button disabled={loading || categories.length === 0} className="w-full rounded-full bg-forest px-6 py-4 text-sm font-bold text-white disabled:opacity-50">{loading ? "Mengirim..." : "Kirim laporan untuk moderasi"}</button>
+      <button disabled={loading || categories.length === 0} className="w-full rounded-full bg-forest px-6 py-4 text-sm font-bold text-white disabled:opacity-50">{loading ? "Mengirim..." : "Kirim laporan"}</button>
     </form>
   );
 }
