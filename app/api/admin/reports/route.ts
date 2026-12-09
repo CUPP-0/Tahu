@@ -27,7 +27,7 @@ export async function PATCH(request: NextRequest) {
   const user = await getCurrentUser();
   if (!user || user.role !== "admin") return NextResponse.json({ message: "Forbidden." }, { status: 403 });
   const body = await request.json() as { report_id?: number; action?: string };
-  if (!Number.isInteger(body.report_id) || !["publish", "reject"].includes(body.action ?? "")) {
+  if (typeof body.report_id !== "number" || !Number.isInteger(body.report_id) || !["publish", "reject"].includes(body.action ?? "")) {
     return NextResponse.json({ message: "Aksi moderasi tidak valid." }, { status: 400 });
   }
   try {
