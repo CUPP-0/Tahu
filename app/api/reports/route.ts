@@ -29,7 +29,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ message: "Tipe laporan tidak valid." }, { status: 400 });
   }
   try {
-    const params: unknown[] = [];
+    const params: string[] = [];
     let sql = `SELECT r.id, r.type, r.title, r.description, r.brand, r.color,
       r.location_label, r.occurred_at, r.created_at, c.name AS category_name,
       (SELECT ri.image_url FROM report_images ri WHERE ri.report_id = r.id ORDER BY ri.id LIMIT 1) AS image_url
