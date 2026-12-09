@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ message: "Login diperlukan." }, { status: 401 });
   const body = await request.json() as { claim_id?: number; verification_code?: string };
-  if (!Number.isInteger(body.claim_id) || !/^\d{6}$/.test(body.verification_code ?? "")) {
+  if (typeof body.claim_id !== "number" || !Number.isInteger(body.claim_id) || !/^\d{6}$/.test(body.verification_code ?? "")) {
     return NextResponse.json({ message: "ID klaim atau kode verifikasi tidak valid." }, { status: 400 });
   }
   const connection = await db.getConnection();
